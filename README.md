@@ -1,7 +1,22 @@
-# Tauri + React + Typescript
+# tauri-camera
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+An early Pulse prototype (June 2025). I tried building the recorder as a Tauri 2 app before Pulse moved to Expo and React Native.
 
-## Recommended IDE Setup
+## What it does
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- Onboarding screen that asks for camera and microphone access; on Android the permission check runs in Rust through JNI
+- Records video in segments with the browser MediaRecorder, up to 60 seconds in total
+- Switches between the front and back camera, and falls back to another camera if the switch fails
+- Plays back what was recorded
+
+## Stack
+
+Tauri 2 (Rust), React, TypeScript, Vite. Android project in `src-tauri/gen/android`.
+
+## Run it
+
+```bash
+npm install
+npm run tauri dev            # desktop
+npm run tauri android dev    # Android device or emulator
+```
